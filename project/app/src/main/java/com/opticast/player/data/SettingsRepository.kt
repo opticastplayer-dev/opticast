@@ -70,6 +70,10 @@ data class AppSettings(
      * On by default, because artwork should never quietly burn someone's data.
      */
     val dataSaverArtwork: Boolean = true,
+    /** Automatic title lookup may send parsed filename titles/years to metadata services. */
+    val onlineMetadataLookup: Boolean = false,
+    /** Whether the first-run online metadata lookup disclosure has been answered. */
+    val onlineMetadataLookupPromptSeen: Boolean = false,
     // New features
     val trashEnabled: Boolean = true,
     val trashRetentionDays: Int = 30,
@@ -92,6 +96,8 @@ class SettingsRepository(private val context: Context) {
     private val deviceColorsKey = booleanPreferencesKey("use_device_colors")
     private val performanceModeKey = booleanPreferencesKey("performance_mode")
     private val dataSaverKey = booleanPreferencesKey("data_saver_artwork")
+    private val onlineMetadataLookupKey = booleanPreferencesKey("online_metadata_lookup")
+    private val onlineMetadataLookupPromptSeenKey = booleanPreferencesKey("online_metadata_lookup_prompt_seen")
     private val externalPlayerKey = booleanPreferencesKey("use_external_player")
     private val doubleTapSeekKey = intPreferencesKey("double_tap_seek_sec")
     private val playbackEngineKey = stringPreferencesKey("playback_engine_v2")
@@ -143,6 +149,8 @@ class SettingsRepository(private val context: Context) {
             useDeviceColors = prefs[deviceColorsKey] ?: false,
             performanceMode = prefs[performanceModeKey] ?: false,
             dataSaverArtwork = prefs[dataSaverKey] ?: true,
+            onlineMetadataLookup = prefs[onlineMetadataLookupKey] ?: false,
+            onlineMetadataLookupPromptSeen = prefs[onlineMetadataLookupPromptSeenKey] ?: false,
             useExternalPlayer = prefs[externalPlayerKey] ?: false,
             doubleTapSeekSec = prefs[doubleTapSeekKey] ?: 10,
             holdToSpeed = prefs[holdToSpeedKey] ?: true,
@@ -252,7 +260,9 @@ class SettingsRepository(private val context: Context) {
                     // New playback preferences also restore on a clean installation with no existing key.
                     listOf(audioLanguageKey, embeddedLanguageKey).forEach { key -> values[key.name]?.let { prefs[key] = it } }
                     values[embeddedModeKey.name]?.takeIf { it in listOf("default", "forced", "full", "off") }?.let { prefs[embeddedModeKey] = it }
-                    listOf(avoidCommentaryKey).forEach { key -> values[key.name]?.toBooleanStrictOrNull()?.let { prefs[key] = it } }
+                    listOf(onlineMetadataLookupKey, onlineMetadataLookupPromptSeenKey, avoidCommentaryKey).forEach { key ->
+                        values[key.name]?.toBooleanStrictOrNull()?.let { prefs[key] = it }
+                    }
                     prefs.asMap().forEach { (key, current) ->
                         val raw = values[key.name] ?: return@forEach
                         when (current) {
@@ -281,6 +291,14 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setDataSaverArtwork(enabled: Boolean) {
         context.settingsDataStore.edit { it[dataSaverKey] = enabled }
+    }
+
+    /** Persist the user's metadata-network choice and mark the disclosure as answered. */
+    suspend fun setOnlineMetadataLookup(enabled: Boolean) {
+        context.settingsDataStore.edit {
+            it[onlineMetadataLookupKey] = enabled
+            it[onlineMetadataLookupPromptSeenKey] = true
+        }
     }
 
     suspend fun setPerformanceMode(enabled: Boolean) {

@@ -64,21 +64,20 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--border2);colo
 
 <div class="card"><h2>Optional services</h2>
 <ul>
-<li><strong>Movie information:</strong> Optional, fetches posters and details via secure proxy</li>
+<li><strong>Movie information:</strong> Automatic lookups are off until you allow them in the first-run prompt. You can turn them off later in Settings → Advanced.</li>
 <li><strong>Subtitles:</strong> Optional subtitle search and download</li>
 </ul>
-<p>All optional services have their own terms.</p></div>
+<p>Automatic matching may send a title and year parsed from a video filename to third-party metadata services, including the TMDB proxy, TVmaze, and Wikipedia. Video files and full file paths are not sent. Manually starting a provider search remains user-initiated. These services may receive your network address; their terms apply. F-Droid lists this network dependency under the <code>NonFreeNet</code> anti-feature.</p></div>
 
 <div class="card"><h2>How movie info works - proxy details</h2>
-<p>To keep the app key-free and F-Droid compliant, movie info requests go through a secure proxy instead of direct TMDB calls:</p>
+<p>TMDB movie information requests go through the key-free proxy instead of a direct TMDB API call:</p>
 <ul>
-<li><strong>What is sent:</strong> Only movie title, year, or TMDB ID - e.g., <code>Dune Part Two 2024</code> - no personal data, no device ID, no location</li>
-<li><strong>What is NOT sent:</strong> Your videos, file paths, contacts, or any identifier</li>
-<li><strong>Server protection:</strong> Requests protected by secret header, rate limiting, and CORS - abuse blocked by IP</li>
-<li><strong>Server logs:</strong> IP temporarily used for rate limiting (to prevent abuse), not tracked, logs deleted after 24 hours, no analytics</li>
-<li><strong>Offline-first:</strong> After first fetch, posters and details are saved locally and work offline. Proxy only used when you need new metadata</li>
+<li><strong>What is sent:</strong> The title, year, or TMDB ID needed for the requested lookup - e.g., <code>Dune Part Two 2024</code></li>
+<li><strong>What is NOT sent:</strong> Your video files, full file paths, contacts, or device identifier</li>
+<li><strong>Server protection:</strong> Requests use rate limiting; the proxy may see the network address to serve requests and prevent abuse</li>
+<li><strong>Offline-first:</strong> Retrieved metadata and posters are saved locally for offline use. Automatic lookups can be disabled in Settings.</li>
 </ul>
-<p>This is why v2.6.105 says "no API key required" - key stays server-side, not in app.</p></div>
+<p>TMDB, TVmaze, and Wikipedia are independent third-party services; each has its own terms.</p></div>
 
 <div class="card"><h2>Updates</h2>
 <ul>

@@ -77,9 +77,10 @@ class LibraryViewModel(
     }
 
     private var automaticScanKey: String? = null
-    fun ensureStartupScan(apiKey: String) {
-        if (!needsAutomaticLibraryScan(automaticScanKey, apiKey)) return
-        automaticScanKey = apiKey
+    fun ensureStartupScan(apiKey: String, onlineMetadataLookup: Boolean) {
+        val scanKey = "$apiKey|$onlineMetadataLookup"
+        if (!needsAutomaticLibraryScan(automaticScanKey, scanKey)) return
+        automaticScanKey = scanKey
         scan()
     }
 
@@ -230,9 +231,9 @@ class LibraryViewModel(
             val autoSubs = hasSubtitleKeys
             val subtitleFailures = java.util.concurrent.atomic.AtomicInteger(0)
             val matchedCount = java.util.concurrent.atomic.AtomicInteger(0)
-            val unmatched = entries.filter {
+            val unmatched = if (settings.onlineMetadataLookup) entries.filter {
                 AppContainer.offlineLibrary.needsMatch(it.video, it.metadata, settings.tmdbApiKey, manual)
-            }
+            } else emptyList()
             if (unmatched.isEmpty() && !autoSubs) return
             _uiState.update { it.copy(matchingDone = 0, matchingTotal = unmatched.size) }
 

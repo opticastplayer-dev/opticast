@@ -445,13 +445,33 @@ fun LibraryScreen(
     }
     // Runs at startup and after the user adds/replaces/removes a TMDB key.
     // LibraryViewModel coalesces changes arriving during an active scan.
-    LaunchedEffect(hasPermission, appSettings.tmdbApiKey) {
-        if (hasPermission) viewModel.ensureStartupScan(appSettings.tmdbApiKey)
+    LaunchedEffect(hasPermission, appSettings.tmdbApiKey, appSettings.onlineMetadataLookup) {
+        if (hasPermission) viewModel.ensureStartupScan(appSettings.tmdbApiKey, appSettings.onlineMetadataLookup)
     }
 
     if (!hasPermission) {
         PermissionGate(onRequest = { permissionLauncher.launch(permissionsToRequest) })
         return
+    }
+
+    if (!appSettings.onlineMetadataLookupPromptSeen) {
+        AlertDialog(
+            onDismissRequest = { scope.launch { AppContainer.settings.setOnlineMetadataLookup(false) } },
+            title = { Text("Allow online title lookups?") },
+            text = {
+                Text("To add posters and details, OptiCast can send the title and year parsed from your video filenames to online metadata services, including TMDB, TVmaze and Wikipedia. Video files and full file paths are not sent. You can change this later in Settings.")
+            },
+            confirmButton = {
+                TextButton(onClick = { scope.launch { AppContainer.settings.setOnlineMetadataLookup(true) } }) {
+                    Text("Allow lookups")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { scope.launch { AppContainer.settings.setOnlineMetadataLookup(false) } }) {
+                    Text("Not now")
+                }
+            },
+        )
     }
 
     val searchedUnscoped = remember(state.entries, query) {

@@ -35,10 +35,10 @@ No location, no contacts, no microphone, no camera.
 
 ### Optional services
 
-- **Movie information:** Optional, fetches posters and details via secure proxy
+- **Movie information:** Requires your choice in the first-run disclosure. If enabled, automatic matching may send the title and year parsed from a video filename to the metadata services (TMDB proxy, TVmaze, or Wikipedia). Video files and full file paths are not sent. You can turn automatic lookups off at any time in Settings → Advanced. Manually starting a provider search remains user-initiated.
 - **Subtitles:** Optional subtitle search and download
 
-All optional services have their own terms.
+These network lookups contact third-party services and may reveal your network address to those services. F-Droid lists the app's reliance on these services under the `NonFreeNet` anti-feature. Each service has its own terms.
 
 ### How movie info works - proxy details
 

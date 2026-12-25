@@ -53,7 +53,11 @@ class OfflineLibrary(context: android.content.Context) {
     suspend fun match(video: LocalVideo, existing: Metadata? = null, manual: Boolean = false): Metadata? {
         return matching.getOrPut(video.id) { Mutex() }.withLock {
         if (!AppContainer.isOnline()) return@withLock existing
-        val key = AppContainer.settings.current().tmdbApiKey.trim().ifBlank { "proxy" }
+        val settings = AppContainer.settings.current()
+        // Background matching respects this setting, including user-triggered library rescans.
+        // The explicit Match screen performs its own user-initiated provider search.
+        if (!settings.onlineMetadataLookup) return@withLock existing
+        val key = settings.tmdbApiKey.trim().ifBlank { "proxy" }
         if (!needsMatch(video, existing, key, manual)) return@withLock existing
         val clue = AppContainer.renameSuggestions.clue(video)
         val lookup = if (clue.title.isNotBlank()) video.copy(parsed = clue.parsed()) else video

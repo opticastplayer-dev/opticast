@@ -883,6 +883,14 @@ private fun CombinedAdvancedCard(
 
         HorizontalDivider(Modifier.padding(vertical = 14.dp))
 
+        PrefToggle(
+            label = "Online metadata lookups",
+            description = "Allow automatic title lookups using names parsed from your video files. Disable to keep those titles on this device; manual searches still work.",
+            checked = settings.onlineMetadataLookup,
+        ) { enabled -> scope.launch { AppContainer.settings.setOnlineMetadataLookup(enabled) } }
+
+        HorizontalDivider(Modifier.padding(vertical = 14.dp))
+
         Text(settingsHeaderTitle("API keys"), style = MaterialTheme.typography.titleMedium)
         Text("TMDB, OpenSubtitles and SubDL", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(12.dp))

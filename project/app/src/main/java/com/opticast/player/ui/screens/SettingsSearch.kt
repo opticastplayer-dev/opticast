@@ -11,7 +11,7 @@ internal val settingsSearchIndex = linkedMapOf(
     "Gestures" to "player controls swipe left right up down double tap single tap hold fast forward speed customize gesture sensitivity seek volume brightness",
     "Files & Storage" to "scan exclude excluded folders skipped scanning custom path camera dcim screen recordings screenshots downloads telegram whatsapp movies videos storage dashboard cache free space trash deleted library clear metadata matches reset delete backup restore organize",
     "Subtitles" to "automatic preferred audio language embedded subtitle forced full off container default commentary english french spanish chinese japanese korean german download languages auto subtitles during scan opensubtitles subdl quota",
-    "Advanced" to "save mobile data saver artwork posters wifi hd high quality low bandwidth providers metadata tmdb opensubtitles subdl key account api token",
+    "Advanced" to "save mobile data saver artwork posters wifi hd high quality low bandwidth providers metadata online lookup internet network privacy consent opt out disable automatic title search filename tmdb tvmaze wikipedia opensubtitles subdl key account api token",
     "About" to "about version legal licences licenses notices credits attribution tmdb providers device android model ram memory support update installed version release manual check whats new changelog developer email contact support help github website privacy policy terms",
 )
 
